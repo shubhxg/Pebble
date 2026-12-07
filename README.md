@@ -4,6 +4,10 @@ Hand-picked tools for everyday files. Free, no sign-up, and nothing ever gets up
 
 Built with Next.js 16 (static export), React 19 and TypeScript. There is no server, database or API to run.
 
+<img width="1458" height="882" alt="pebblescreenshot" src="https://github.com/user-attachments/assets/7c792b9f-b14f-47e6-8b99-cff025b65cdf" />
+
+
+
 ## The 16 tools
 
 | Category | Tool | How it works |
