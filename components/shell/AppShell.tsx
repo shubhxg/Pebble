@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -107,7 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </button>
           <Link href="/" className="brand" aria-label="Pebble home">
             <span className="logo">
-              <Icon name="box" />
+              <Image src="/icon.svg" width={28} height={28} alt="" />
             </span>
             Pebble
           </Link>
@@ -165,7 +166,7 @@ function Sidebar({ open, onClose, onSearch, onOpenFile, pathname }: { open: bool
     <aside ref={ref} className={open ? "side open" : "side"} aria-label="Sidebar">
       <div className="brand">
         <span className="logo">
-          <Icon name="box" />
+          <Image src="/icon.svg" width={28} height={28} alt="" />
         </span>
         Pebble
         <button className="side-x" onClick={onClose} aria-label="Close menu">
