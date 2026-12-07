@@ -1,0 +1,326 @@
+import type { IconName } from "./icon-names";
+
+export type CategoryId = "images" | "pdf" | "developer" | "utilities";
+
+export const CATEGORIES: Record<CategoryId, { name: string; icon: IconName; color: string }> = {
+  images: { name: "Images", icon: "gallery", color: "var(--c-images)" },
+  pdf: { name: "PDF", icon: "document-text", color: "var(--c-pdf)" },
+  developer: { name: "Developer", icon: "code", color: "var(--c-dev)" },
+  utilities: { name: "Utilities", icon: "magicpen", color: "var(--c-util)" },
+};
+
+export const CATEGORY_ORDER: CategoryId[] = ["images", "pdf", "developer", "utilities"];
+
+export type Tool = {
+  slug: string;
+  name: string;
+  category: CategoryId;
+  icon: IconName;
+  /** One line shown on cards and under the page title. */
+  description: string;
+  tags: string[];
+  /** One fact shown at the bottom of each card. */
+  meta: string;
+  /** Search engine title and description. */
+  seoTitle: string;
+  seoDescription: string;
+  /** Extra words people might search for. */
+  keywords: string[];
+  how: [string, string][];
+};
+
+export const TOOLS: Tool[] = [
+  {
+    slug: "photo-editor",
+    name: "Photo Editor",
+    category: "images",
+    icon: "crop",
+    description: "Crop, rotate and adjust light and colour.",
+    tags: ["Edit", "Crop"],
+    meta: "JPG, PNG, WebP, HEIC",
+    seoTitle: "Free online photo editor",
+    seoDescription: "Crop, rotate, flip and adjust exposure, contrast and colour of your photos. Free, private, and runs in your browser.",
+    keywords: ["crop", "rotate", "brightness", "contrast", "flip", "edit image"],
+    how: [
+      ["Open a photo", "Drop it in or choose it from your device."],
+      ["Edit", "Crop, rotate and adjust light and colour. Undo anytime."],
+      ["Save", "Download as JPG, PNG or WebP."],
+    ],
+  },
+  {
+    slug: "pdf-editor",
+    name: "PDF Editor",
+    category: "pdf",
+    icon: "edit2",
+    description: "Add text, highlights and your signature.",
+    tags: ["Edit", "Sign"],
+    meta: "Saves as a new PDF",
+    seoTitle: "Edit and sign PDF online",
+    seoDescription: "Add text, highlights, drawings and your signature to any PDF. Free and private: your file never leaves your device.",
+    keywords: ["sign pdf", "annotate", "fill pdf", "highlight", "signature", "add text"],
+    how: [
+      ["Open a PDF", "Drop it in or choose it from your device."],
+      ["Add your changes", "Place text, highlights, drawings or a signature."],
+      ["Save", "Download a new PDF with your changes."],
+    ],
+  },
+  {
+    slug: "json-formatter",
+    name: "JSON Formatter",
+    category: "developer",
+    icon: "code",
+    description: "Format, validate and minify JSON.",
+    tags: ["Format", "Validate"],
+    meta: "Handles large files",
+    seoTitle: "JSON formatter and validator",
+    seoDescription: "Beautify, validate and minify JSON instantly. Errors point to the exact line. Runs locally in your browser.",
+    keywords: ["json beautify", "json validator", "minify json", "pretty print"],
+    how: [
+      ["Paste JSON", "Or open a .json file."],
+      ["Read the result", "Errors point to the exact line and column."],
+      ["Copy or save", "Use the formatted or minified output anywhere."],
+    ],
+  },
+  {
+    slug: "password-generator",
+    name: "Password Generator",
+    category: "utilities",
+    icon: "key",
+    description: "Strong random passwords, made on your device.",
+    tags: ["Security"],
+    meta: "Never stored or sent",
+    seoTitle: "Strong password generator",
+    seoDescription: "Generate strong, random passwords with your browser's secure random generator. Nothing is stored or sent.",
+    keywords: ["random password", "secure password", "passphrase"],
+    how: [
+      ["Set the length", "Longer is stronger. 16 or more is a good start."],
+      ["Choose characters", "Turn on symbols for the strongest result."],
+      ["Copy", "Paste it into your password manager."],
+    ],
+  },
+  {
+    slug: "pdf-compressor",
+    name: "PDF Compressor",
+    category: "pdf",
+    icon: "maximize1",
+    description: "Make PDFs small enough to send.",
+    tags: ["Compress", "PDF"],
+    meta: "Three compression levels",
+    seoTitle: "Compress PDF online",
+    seoDescription: "Reduce PDF file size for email and uploads. Choose your quality level. Free, and your files never leave your device.",
+    keywords: ["reduce pdf size", "shrink pdf", "compress pdf"],
+    how: [
+      ["Add PDFs", "Drop them in or choose them from your device."],
+      ["Pick a level", "Light keeps everything; Strong makes the smallest file."],
+      ["Download", "Save one file or all of them at once."],
+    ],
+  },
+  {
+    slug: "regex-tester",
+    name: "Regex Tester",
+    category: "developer",
+    icon: "hashtag",
+    description: "Test patterns with live highlights.",
+    tags: ["Test", "Debug"],
+    meta: "JavaScript flavour",
+    seoTitle: "Regex tester",
+    seoDescription: "Test JavaScript regular expressions with live match highlighting, capture groups and replace preview.",
+    keywords: ["regular expression", "regexp", "regex online", "pattern"],
+    how: [
+      ["Write a pattern", "Type it between the slashes and pick your flags."],
+      ["Add test text", "Matches highlight as you type."],
+      ["Check the groups", "Every match and capture group is listed."],
+    ],
+  },
+  {
+    slug: "image-compressor",
+    name: "Image Compressor",
+    category: "images",
+    icon: "maximize1",
+    description: "Shrink photos without visible loss.",
+    tags: ["Compress", "Batch"],
+    meta: "JPG, PNG, WebP, HEIC",
+    seoTitle: "Compress images online",
+    seoDescription: "Reduce image file size without visible quality loss. Batch compress JPG, PNG, WebP and HEIC privately in your browser.",
+    keywords: ["reduce image size", "compress jpg", "compress png", "optimize photo"],
+    how: [
+      ["Add your images", "Drop them in or choose them. Add as many as you like."],
+      ["Pick the quality", "Results update live as you change settings."],
+      ["Download", "Save one image or all of them as a ZIP."],
+    ],
+  },
+  {
+    slug: "pdf-page-reorder",
+    name: "PDF Page Reorder",
+    category: "pdf",
+    icon: "sort",
+    description: "Reorder, rotate or remove pages.",
+    tags: ["Reorder", "Pages"],
+    meta: "Drag and drop pages",
+    seoTitle: "Reorder PDF pages",
+    seoDescription: "Drag PDF pages into a new order, rotate or delete them, and save a new file. Free and private.",
+    keywords: ["rearrange pdf", "rotate pdf pages", "delete pdf pages", "organize pdf"],
+    how: [
+      ["Open a PDF", "Every page appears as a card."],
+      ["Arrange", "Drag pages, rotate them or remove the ones you don't need."],
+      ["Save", "Download the new PDF."],
+    ],
+  },
+  {
+    slug: "image-converter",
+    name: "Image Converter",
+    category: "images",
+    icon: "arrow-swap-horizontal",
+    description: "Switch image formats in one batch.",
+    tags: ["Convert", "Batch"],
+    meta: "JPG, PNG, WebP and HEIC",
+    seoTitle: "Convert images to JPG, PNG or WebP",
+    seoDescription: "Convert HEIC, PNG, JPG, WebP, GIF and more to JPG, PNG or WebP in one batch. Private and free.",
+    keywords: ["heic to jpg", "png to jpg", "webp to png", "jpg to webp"],
+    how: [
+      ["Add your images", "HEIC from iPhone works too."],
+      ["Choose a format", "JPG for photos, PNG for transparency, WebP for the web."],
+      ["Download", "Save one image or all of them as a ZIP."],
+    ],
+  },
+  {
+    slug: "images-to-pdf",
+    name: "Images to PDF",
+    category: "images",
+    icon: "document-upload",
+    description: "Turn photos into a single PDF.",
+    tags: ["Images", "PDF"],
+    meta: "One image per page",
+    seoTitle: "Convert images to PDF",
+    seoDescription: "Combine JPG, PNG, WebP and HEIC images into one PDF, one image per page. Choose page size and margins.",
+    keywords: ["jpg to pdf", "photos to pdf", "png to pdf", "scan to pdf"],
+    how: [
+      ["Add images", "Receipts, scans or photos, in any order."],
+      ["Arrange", "Drag them into order and choose page size and margins."],
+      ["Create PDF", "Download one PDF with an image on each page."],
+    ],
+  },
+  {
+    slug: "split-pdf",
+    name: "Split PDF",
+    category: "pdf",
+    icon: "scissor",
+    description: "Pull out pages or split by range.",
+    tags: ["Split", "Extract"],
+    meta: "Ranges or every page",
+    seoTitle: "Split PDF online",
+    seoDescription: "Split a PDF into several files or extract the pages you need. Click to split or type page ranges.",
+    keywords: ["extract pdf pages", "separate pdf", "split pdf pages"],
+    how: [
+      ["Open a PDF", "Every page appears as a card."],
+      ["Choose where to split", "Click between pages, or type ranges like 1-3, 5."],
+      ["Download", "Get each part as its own PDF, in one ZIP."],
+    ],
+  },
+  {
+    slug: "image-optimizer",
+    name: "Image Optimizer",
+    category: "images",
+    icon: "magic-star",
+    description: "Improve light, colour and sharpness in one click.",
+    tags: ["Quality", "Enhance"],
+    meta: "Auto, portrait or document",
+    seoTitle: "Enhance photo quality online",
+    seoDescription: "Automatically improve brightness, colour and sharpness of your photos and scans. Private and free.",
+    keywords: ["enhance photo", "improve image quality", "sharpen image", "auto fix"],
+    how: [
+      ["Add your images", "Photos, portraits or scanned documents."],
+      ["Pick a style", "Fine-tune sharpness and noise if you like."],
+      ["Download", "Compare before and after, then save."],
+    ],
+  },
+  {
+    slug: "merge-pdf",
+    name: "Merge PDF",
+    category: "pdf",
+    icon: "document-copy",
+    description: "Combine PDFs and set their order.",
+    tags: ["Merge", "Reorder"],
+    meta: "As many files as you like",
+    seoTitle: "Merge PDF files",
+    seoDescription: "Combine several PDF files into one and arrange their order by dragging. Free and private.",
+    keywords: ["combine pdf", "join pdf", "merge pdf files"],
+    how: [
+      ["Add PDFs", "Drop them in or choose them from your device."],
+      ["Set the order", "Drag the files into the order you want."],
+      ["Merge", "Download one combined PDF."],
+    ],
+  },
+  {
+    slug: "unlock-pdf",
+    name: "Unlock PDF",
+    category: "pdf",
+    icon: "unlock",
+    description: "Remove a password you already know.",
+    tags: ["Security", "Password"],
+    meta: "Password stays on device",
+    seoTitle: "Remove PDF password",
+    seoDescription: "Remove the password and restrictions from a PDF when you know the password. Everything happens on your device.",
+    keywords: ["unlock pdf", "decrypt pdf", "remove pdf restrictions"],
+    how: [
+      ["Add the PDF", "Locked files are detected automatically."],
+      ["Enter the password", "The one you use to open the file."],
+      ["Download", "Save a copy that opens without a password."],
+    ],
+  },
+  {
+    slug: "qr-code-generator",
+    name: "QR Code Generator",
+    category: "utilities",
+    icon: "scan-barcode",
+    description: "QR codes for links, text and Wi-Fi.",
+    tags: ["QR code", "Generate"],
+    meta: "PNG and SVG export",
+    seoTitle: "Free QR code generator",
+    seoDescription: "Create QR codes for links, text, Wi-Fi, email and phone numbers. Download as PNG or SVG. No sign-up.",
+    keywords: ["qr code maker", "wifi qr code", "qr generator"],
+    how: [
+      ["Add your content", "A link, text, Wi-Fi details, email or phone number."],
+      ["Style it", "Pick colours and how much damage it can survive."],
+      ["Download", "PNG for print and sharing, SVG for design."],
+    ],
+  },
+  {
+    slug: "image-resizer",
+    name: "Image Resizer",
+    category: "images",
+    icon: "maximize4",
+    description: "Resize by pixels or percentage.",
+    tags: ["Resize", "Batch"],
+    meta: "Keeps aspect ratio",
+    seoTitle: "Resize images online",
+    seoDescription: "Resize photos by percentage, exact pixels or longest side, in batches. High quality and private.",
+    keywords: ["resize photo", "change image size", "scale image", "reduce dimensions"],
+    how: [
+      ["Add your images", "Resize one or a whole batch."],
+      ["Set the size", "Percentage, exact pixels or longest side."],
+      ["Download", "Save one image or all of them as a ZIP."],
+    ],
+  },
+];
+
+export const toolBySlug = (slug: string) => TOOLS.find((t) => t.slug === slug);
+
+export function relatedTools(slug: string, n = 4): Tool[] {
+  const t = toolBySlug(slug);
+  if (!t) return [];
+  const same = TOOLS.filter((x) => x.category === t.category && x.slug !== slug);
+  const rest = TOOLS.filter((x) => x.category !== t.category);
+  return [...same, ...rest].slice(0, n);
+}
+
+/** Which tools can open a given file. */
+export function toolsForFile(file: File): string[] {
+  const n = file.name.toLowerCase();
+  if (file.type === "application/pdf" || n.endsWith(".pdf"))
+    return ["pdf-editor", "pdf-compressor", "merge-pdf", "split-pdf", "pdf-page-reorder", "unlock-pdf"];
+  if (file.type.startsWith("image/") || /\.(heic|heif|jpe?g|png|webp|gif|bmp|avif|svg)$/.test(n))
+    return ["image-compressor", "photo-editor", "image-converter", "image-resizer", "image-optimizer", "images-to-pdf"];
+  if (file.type === "application/json" || n.endsWith(".json")) return ["json-formatter"];
+  return [];
+}
