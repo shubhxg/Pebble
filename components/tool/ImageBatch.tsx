@@ -39,6 +39,10 @@ export type BatchConfig<O> = {
   summary: (items: ImgItem[], o: O) => [string, ReactNode][];
   zipName: string;
   button: string;
+  /** Which files this tool takes. Defaults to every image. */
+  accept?: string;
+  /** Formats named on the empty drop area. */
+  formats?: string;
 };
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
@@ -186,13 +190,13 @@ export function ImageBatch<O>({ cfg }: { cfg: BatchConfig<O> }) {
 
   return (
     <Workbench
-      accept={IMAGE_ACCEPT}
+      accept={cfg.accept ?? IMAGE_ACCEPT}
       kindLabel="images"
       onFiles={add}
       onReset={() => setO(cfg.defaults)}
       work={
         items.length === 0 ? (
-          <EmptyState art={cfg.slug} title="Drop images here" formats="JPG, PNG, WebP, HEIC, GIF" />
+          <EmptyState art={cfg.slug} title="Drop images here" formats={cfg.formats ?? "JPG, PNG, WebP, HEIC, GIF"} />
         ) : (
           <>
             <WorkHead title={plural(items.length, "image")} meta={formatBytes(items.reduce((a, i) => a + i.size, 0))}>

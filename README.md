@@ -8,13 +8,14 @@ Built with Next.js 16 (static export), React 19 and TypeScript. There is no serv
 
 
 
-## The 16 tools
+## The 17 tools
 
 | Category | Tool | How it works |
 |---|---|---|
 | Images | Photo Editor | Crop with aspect presets, rotate, flip, exposure, contrast, shadows, saturation, warmth. Undo/redo. Exports at full resolution. |
 | Images | Image Compressor | Live re-compression as you change quality, format (Original, WebP, JPG) and max size. Keeps the original if it can't be made smaller. |
 | Images | Image Converter | JPG, PNG and WebP output from JPG, PNG, WebP, GIF, BMP, AVIF and iPhone HEIC. |
+| Images | PNG to WebP | Batch PNG to WebP with a quality slider. Keeps transparency and shows how much each file shrank. |
 | Images | Image Resizer | By percent, exact pixels (fit or stretch) or longest side, with high-quality step-down resampling. |
 | Images | Image Optimizer | Auto levels, lighting fix, vibrance, noise reduction and sharpening, run in a Web Worker. |
 | Images | Images to PDF | A4, Letter or fit-to-image pages, orientation, margins and drag-to-reorder. |
@@ -71,7 +72,7 @@ components/shell/    Sidebar, top bar with tabs, mobile drawer, ⌘K search, "Op
 components/home/     Home dashboard, tool cards, Favorites, Recent and Settings pages.
 components/tool/     Shared tool template (workspace + settings + action), batch image engine, hooks.
 components/ui.tsx    Controls: segmented buttons, toggles, sliders, fields, buttons.
-tools/               The 16 tools, one file each.
+tools/               The 17 tools, one file each.
 lib/                 Tool list, image and PDF engines, workers, storage, downloads.
 styles/              Design tokens (light and dark) and component styles.
 public/              Illustrations, icon sprite, app icons, social image.

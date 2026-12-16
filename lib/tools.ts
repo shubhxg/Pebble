@@ -184,6 +184,23 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "png-to-webp",
+    name: "PNG to WebP",
+    category: "images",
+    icon: "refresh2",
+    description: "Turn PNGs into much smaller WebP files.",
+    tags: ["Convert", "Web"],
+    meta: "Keeps transparency",
+    seoTitle: "Convert PNG to WebP",
+    seoDescription: "Convert PNG images to WebP in one batch. Smaller files, transparency kept, nothing uploaded. Free and private.",
+    keywords: ["png to webp", "convert png to webp", "png webp converter", "compress png for web"],
+    how: [
+      ["Add your PNGs", "One image or a whole folder of them."],
+      ["Pick a quality", "Lower makes smaller files. 85% looks the same to most eyes."],
+      ["Download", "Save one WebP or all of them as a ZIP."],
+    ],
+  },
+  {
     slug: "images-to-pdf",
     name: "Images to PDF",
     category: "images",
@@ -320,7 +337,10 @@ export function toolsForFile(file: File): string[] {
   if (file.type === "application/pdf" || n.endsWith(".pdf"))
     return ["pdf-editor", "pdf-compressor", "merge-pdf", "split-pdf", "pdf-page-reorder", "unlock-pdf"];
   if (file.type.startsWith("image/") || /\.(heic|heif|jpe?g|png|webp|gif|bmp|avif|svg)$/.test(n))
-    return ["image-compressor", "photo-editor", "image-converter", "image-resizer", "image-optimizer", "images-to-pdf"];
+    return [
+      ...(file.type === "image/png" || n.endsWith(".png") ? ["png-to-webp"] : []),
+      "image-compressor", "photo-editor", "image-converter", "image-resizer", "image-optimizer", "images-to-pdf",
+    ];
   if (file.type === "application/json" || n.endsWith(".json")) return ["json-formatter"];
   return [];
 }
