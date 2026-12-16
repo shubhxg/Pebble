@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { Group, PrimaryButton, Privacy, Range, Seg, Summary, TextField } from "@/components/ui";
+import { BEST_QUALITY, BestQuality, Group, PrimaryButton, Privacy, Seg, Summary, TextField } from "@/components/ui";
 import { EmptyState, IMAGE_ACCEPT, WorkHead, Workbench, useWorkbench } from "@/components/tool/Workbench";
 import { moveItem, useReorder } from "@/components/tool/hooks";
 import { decodeBlob, encode, fitPixels, toReadableBlob } from "@/lib/image";
@@ -24,7 +24,6 @@ export default function ImagesToPdf() {
   const [size, setSize] = useState<Size>("a4");
   const [orient, setOrient] = useState<Orient>("auto");
   const [margin, setMargin] = useState<Margin>("small");
-  const [quality, setQuality] = useState(90);
   const [name, setName] = useState("images.pdf");
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -77,7 +76,7 @@ export default function ImagesToPdf() {
         // Large photos are capped at about 12 MP: plenty for print, and keeps the PDF light.
         const [w, h] = fitPixels(bmp.width, bmp.height, 12_000_000);
         const png = it.alpha;
-        const blob = await encode(bmp, bmp.width, bmp.height, w, h, png ? "image/png" : "image/jpeg", quality / 100);
+        const blob = await encode(bmp, bmp.width, bmp.height, w, h, png ? "image/png" : "image/jpeg", BEST_QUALITY);
         bmp.close();
         const bytes = new Uint8Array(await blob.arrayBuffer());
         const img = png ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
@@ -118,7 +117,6 @@ export default function ImagesToPdf() {
         setSize("a4");
         setOrient("auto");
         setMargin("small");
-        setQuality(90);
       }}
       work={
         items.length === 0 ? (
@@ -179,7 +177,7 @@ export default function ImagesToPdf() {
               </Group>
             </>
           )}
-          <Range label="Image quality" value={quality} min={40} max={100} unit="%" marks={["Smaller PDF", "Sharper"]} onChange={setQuality} />
+          <BestQuality text="Images go into the PDF at the best quality available." />
           <TextField label="File name" value={name} onChange={setName} />
         </>
       }

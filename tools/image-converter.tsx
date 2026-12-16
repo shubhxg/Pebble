@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Group, Note, Range, Seg } from "@/components/ui";
+import { BEST_QUALITY, BestQuality, Group, Note, Seg } from "@/components/ui";
 import { ImageBatch, type BatchConfig } from "@/components/tool/ImageBatch";
 import { canEncodeWebp, encode, extFor, fitPixels, labelFor, type OutMime } from "@/lib/image";
 import { formatBytes } from "@/lib/format";
 
-type O = { to: OutMime; quality: number; bg: "#ffffff" | "#000000" };
+type O = { to: OutMime; bg: "#ffffff" | "#000000" };
 
 function WebpWarning() {
   const [ok, setOk] = useState(true);
@@ -17,7 +17,7 @@ function WebpWarning() {
 
 const cfg: BatchConfig<O> = {
   slug: "image-converter",
-  defaults: { to: "image/jpeg", quality: 90, bg: "#ffffff" },
+  defaults: { to: "image/jpeg", bg: "#ffffff" },
   suffix: "",
   zipName: "converted-images.zip",
   button: "Download all",
@@ -25,7 +25,7 @@ const cfg: BatchConfig<O> = {
     let mime = o.to;
     if (mime === "image/webp" && !(await canEncodeWebp())) mime = "image/jpeg";
     const [w, h] = fitPixels(bmp.width, bmp.height);
-    const blob = await encode(bmp, bmp.width, bmp.height, w, h, mime, o.quality / 100, mime === "image/jpeg" ? o.bg : undefined);
+    const blob = await encode(bmp, bmp.width, bmp.height, w, h, mime, BEST_QUALITY, mime === "image/jpeg" ? o.bg : undefined);
     return { blob, w, h, ext: extFor(blob.type || mime) };
   },
   result: (i) => (
@@ -55,7 +55,7 @@ const cfg: BatchConfig<O> = {
       <Group label="Convert to" hint={o.to === "image/jpeg" ? "Best for photos. Works everywhere." : o.to === "image/png" ? "Lossless, keeps transparency. Larger files." : "Small files for the web. Keeps transparency."}>
         <Seg label="Convert to" options={[{ value: "image/jpeg", label: "JPG" }, { value: "image/png", label: "PNG" }, { value: "image/webp", label: "WebP" }]} value={o.to} onChange={(to) => set({ to })} />
       </Group>
-      {o.to !== "image/png" && <Range label="Quality" value={o.quality} min={10} max={100} unit="%" marks={["Smaller file", "Better quality"]} onChange={(quality) => set({ quality })} />}
+      <BestQuality text={o.to === "image/png" ? "PNG keeps every pixel." : "Saved at the best quality available."} />
       {o.to === "image/jpeg" && (
         <Group label="Transparent areas" hint="JPG can’t be transparent, so these areas get a solid colour.">
           <Seg label="Transparent areas" options={[{ value: "#ffffff", label: "White" }, { value: "#000000", label: "Black" }]} value={o.bg} onChange={(bg) => set({ bg })} />
