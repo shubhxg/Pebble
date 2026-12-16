@@ -76,8 +76,9 @@ export function ToolPage({ slug, children }: { slug: string; children: ReactNode
         <div className="rel">
           {relatedTools(slug).map((r) => (
             <Link key={r.slug} href={`/${r.slug}`}>
-              <span className="tchip" style={{ ["--c" as string]: CATEGORIES[r.category].color }}>
-                <Icon name={r.icon} />
+              <span className="rel-art">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/illustrations/${r.slug}.webp`} alt="" width={340} height={264} loading="lazy" decoding="async" />
               </span>
               <span>
                 <b>{r.name}</b>
