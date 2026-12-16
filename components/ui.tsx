@@ -115,6 +115,17 @@ export function Privacy({ text = "Files never leave this device" }: { text?: str
   );
 }
 
+/** Saved quality for every lossy export: visually lossless without the file bloat of 100%. */
+export const BEST_QUALITY = 0.95;
+
+export function BestQuality({ text = "Saved at the best quality available." }: { text?: string }) {
+  return (
+    <Note kind="ok" icon="tick-circle">
+      <b>Best quality</b> · {text}
+    </Note>
+  );
+}
+
 export function Note({ kind = "warn", children, icon = "info-circle" }: { kind?: "warn" | "bad" | "ok"; children: ReactNode; icon?: Parameters<typeof Icon>[0]["name"] }) {
   return (
     <div className={kind === "warn" ? "note" : `note ${kind}`} role={kind === "bad" ? "alert" : undefined}>

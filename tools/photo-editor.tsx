@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPE } from "react";
 import { Icon } from "@/components/Icon";
-import { Group, PrimaryButton, Privacy, Range, Seg, Summary } from "@/components/ui";
+import { BEST_QUALITY, BestQuality, Group, PrimaryButton, Privacy, Range, Seg, Summary } from "@/components/ui";
 import { EmptyState, IMAGE_ACCEPT, WorkHead, Workbench, useWorkbench } from "@/components/tool/Workbench";
 import { canEncodeWebp, ctx2d, decodeBlob, encode, extFor, fitPixels, makeCanvas, pixelsToCanvas, readPixels, resample, sameMime, toReadableBlob, type Canvas, type OutMime } from "@/lib/image";
 import { adjust, type AdjustOpts } from "@/lib/pixels";
@@ -59,7 +59,6 @@ export default function PhotoEditor() {
   const [future, setFuture] = useState<Edit[]>([]);
   const [tab, setTab] = useState<"crop" | "adjust">("crop");
   const [format, setFormat] = useState<"original" | OutMime>("original");
-  const [quality, setQuality] = useState(92);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -193,7 +192,7 @@ export default function PhotoEditor() {
       if (isAdjusted(edit.adj)) out = pixelsToCanvas(await runPixels("adjust", readPixels(cropped, sw, sh), edit.adj));
       let mime: OutMime = format === "original" ? sameMime(src.file) : format;
       if (mime === "image/webp" && !(await canEncodeWebp())) mime = "image/jpeg";
-      const blob = await encode(out, sw, sh, sw, sh, mime, quality / 100);
+      const blob = await encode(out, sw, sh, sw, sh, mime, BEST_QUALITY);
       downloadBlob(blob, `${baseName(src.name)}-edited.${extFor(blob.type || mime)}`);
       toast("Image saved");
     } catch (e) {
@@ -311,7 +310,7 @@ export default function PhotoEditor() {
           <Group label="Save as">
             <Seg label="Save as" options={[{ value: "original", label: "Original" }, { value: "image/jpeg", label: "JPG" }, { value: "image/png", label: "PNG" }, { value: "image/webp", label: "WebP" }]} value={format} onChange={setFormat} />
           </Group>
-          {format !== "image/png" && <Range label="Quality" value={quality} min={50} max={100} unit="%" onChange={setQuality} />}
+          <BestQuality text={format === "image/png" ? "PNG keeps every pixel." : "Saved at full size and the best quality available."} />
           <Summary rows={[["Output size", src ? `${outW} × ${outH}` : "No photo yet"]]} />
           <PrimaryButton onClick={save} busy={busy} disabled={!src}>
             Download image

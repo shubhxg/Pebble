@@ -1,5 +1,5 @@
 "use client";
-import { Group, Note, Range, Seg } from "@/components/ui";
+import { Group, Note, Seg } from "@/components/ui";
 import { ImageBatch, type BatchConfig } from "@/components/tool/ImageBatch";
 import { canEncodeWebp, encode, extFor, fitPixels, sameMime, type OutMime } from "@/lib/image";
 import { formatBytes } from "@/lib/format";
@@ -64,10 +64,9 @@ const cfg: BatchConfig<O> = {
     const hasPng = items.some((i) => i.file.type === "image/png");
     return (
       <>
-        <Group label="Preset">
+        <Group label="Preset" hint={o.preset === "Best" ? "Best quality, with a smaller saving." : o.preset === "Smallest" ? "Smallest files. Fine for sharing and chat." : "Looks the same to most eyes, much smaller."}>
           <Seg label="Preset" options={["Smallest", "Balanced", "Best"] as const} value={o.preset as "Smallest"} onChange={(p) => set({ preset: p, quality: PRESETS[p] })} />
         </Group>
-        <Range label="Quality" value={o.quality} min={10} max={100} unit="%" marks={["Smaller file", "Better quality"]} onChange={(q) => set({ quality: q, preset: (Object.keys(PRESETS) as (keyof typeof PRESETS)[]).find((k) => PRESETS[k] === q) ?? "" })} />
         <Group label="Save as" hint={o.format === "webp" ? "WebP is usually the smallest and works in all modern browsers." : undefined}>
           <Seg label="Save as" options={[{ value: "original", label: "Original" }, { value: "webp", label: "WebP" }, { value: "jpeg", label: "JPG" }]} value={o.format} onChange={(f) => set({ format: f })} />
         </Group>

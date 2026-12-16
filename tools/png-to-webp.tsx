@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Note, Range } from "@/components/ui";
+import { BEST_QUALITY, BestQuality, Note } from "@/components/ui";
 import { ImageBatch, type BatchConfig } from "@/components/tool/ImageBatch";
 import { canEncodeWebp, encode, fitPixels } from "@/lib/image";
 import { formatBytes } from "@/lib/format";
 
-type O = { quality: number };
+type O = Record<string, never>;
 
 const saved = (before: number, after: number) => (before > 0 ? Math.round((1 - after / before) * 100) : 0);
 
@@ -19,16 +19,16 @@ function NoWebp() {
 
 const cfg: BatchConfig<O> = {
   slug: "png-to-webp",
-  defaults: { quality: 85 },
+  defaults: {},
   suffix: "",
   zipName: "webp-images.zip",
   button: "Download all",
   accept: "image/png,.png",
   formats: "PNG",
-  async process(bmp, _item, o) {
+  async process(bmp) {
     if (!(await canEncodeWebp())) throw new Error("WebP is not supported in this browser");
     const [w, h] = fitPixels(bmp.width, bmp.height);
-    const blob = await encode(bmp, bmp.width, bmp.height, w, h, "image/webp", o.quality / 100);
+    const blob = await encode(bmp, bmp.width, bmp.height, w, h, "image/webp", BEST_QUALITY);
     return { blob, w, h, ext: "webp" };
   },
   result: (i) => {
@@ -59,10 +59,9 @@ const cfg: BatchConfig<O> = {
       ["Saved", !after ? "–" : saved(before, after) > 0 ? `${saved(before, after)}%` : "No saving"],
     ];
   },
-  settings: (o, set) => (
+  settings: () => (
     <>
-      <Range label="Quality" value={o.quality} min={10} max={100} unit="%" marks={["Smaller file", "Better quality"]} onChange={(quality) => set({ quality })} />
-      <Note kind="ok" icon="tick-circle">Transparent areas stay transparent.</Note>
+      <BestQuality text="Saved at the best quality available. Transparent areas stay transparent." />
       <NoWebp />
     </>
   ),
