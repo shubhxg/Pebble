@@ -133,6 +133,23 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "jwt-decoder",
+    name: "JWT Decoder",
+    category: "developer",
+    icon: "key",
+    description: "Decode tokens and check their signature.",
+    tags: ["Decode", "Verify"],
+    meta: "Tokens never leave your device",
+    seoTitle: "JWT decoder and verifier",
+    seoDescription: "Decode JSON Web Tokens to read the header, payload and claims, see when they expire, and verify HS, RS, PS, ES and EdDSA signatures. Private, runs in your browser.",
+    keywords: ["jwt decoder", "decode jwt", "jwt verify", "json web token", "jwt parser"],
+    how: [
+      ["Paste a token", "The header, payload and claims appear right away."],
+      ["Check the dates", "See when it was issued and when it expires, in your time zone."],
+      ["Verify it", "Add the secret or public key to check the signature."],
+    ],
+  },
+  {
     slug: "image-compressor",
     name: "Image Compressor",
     category: "images",
