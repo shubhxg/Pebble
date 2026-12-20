@@ -29,6 +29,7 @@ Built with Next.js 16 (static export), React 19 and TypeScript. There is no serv
 | Developer | Regex Tester | Live highlights, capture and named groups, replace preview. Runs in a worker with a time limit so a runaway pattern can't freeze the page. |
 | Utilities | Password Generator | Unbiased secure randomness and character sets, with strength and crack-time estimates. |
 | Utilities | QR Code Generator | Link, text, Wi-Fi, email or phone. Colours, damage tolerance, PNG (512 to 2048 px) and SVG export. |
+| Utilities | Color Palette Generator | Analogous, complementary, triadic, split and monochrome palettes built in OKLCH. Lock, edit and copy colours, readable text on every swatch, and CSS, SCSS, Tailwind, JSON or PNG export. |
 
 ## Run it locally
 

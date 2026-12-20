@@ -167,6 +167,23 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "color-palette-generator",
+    name: "Color Palette Generator",
+    category: "utilities",
+    icon: "brush",
+    description: "Make colour palettes that work together.",
+    tags: ["Design", "Colour"],
+    meta: "Readable text on every colour",
+    seoTitle: "Color palette generator",
+    seoDescription: "Generate harmonious colour palettes from any base colour. Lock the ones you like, check text contrast, and export CSS, SCSS, Tailwind, JSON or PNG.",
+    keywords: ["color palette generator", "colour palette", "color scheme", "palette from color", "tailwind colors"],
+    how: [
+      ["Pick a style", "Choose a harmony and a base colour, or press Space for a random palette."],
+      ["Lock your favourites", "Locked colours stay while you generate the rest."],
+      ["Export", "Copy CSS, SCSS, Tailwind or JSON, or download a PNG."],
+    ],
+  },
+  {
     slug: "image-converter",
     name: "Image Converter",
     category: "images",
