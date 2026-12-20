@@ -87,7 +87,7 @@
   color: var(--ok);
 }
 
-.dtab .none {
+.dtab .dnone {
   background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--line2) 55%, transparent) 6px 7px);
 }
 

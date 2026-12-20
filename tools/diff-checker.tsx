@@ -116,10 +116,10 @@ export default function DiffChecker() {
           );
         return (
           <tr key={i}>
-            <td className={r.l != null ? "ln del" : "ln none"}>{r.l != null ? r.l + 1 : ""}</td>
-            <td className={r.l != null ? "lc del" : "lc none"}>{line("l", r.l, r.r)}</td>
-            <td className={r.r != null ? "ln add" : "ln none"}>{r.r != null ? r.r + 1 : ""}</td>
-            <td className={r.r != null ? "lc add" : "lc none"}>{line("r", r.r, r.l)}</td>
+            <td className={r.l != null ? "ln del" : "ln dnone"}>{r.l != null ? r.l + 1 : ""}</td>
+            <td className={r.l != null ? "lc del" : "lc dnone"}>{line("l", r.l, r.r)}</td>
+            <td className={r.r != null ? "ln add" : "ln dnone"}>{r.r != null ? r.r + 1 : ""}</td>
+            <td className={r.r != null ? "lc add" : "lc dnone"}>{line("r", r.r, r.l)}</td>
           </tr>
         );
       });
