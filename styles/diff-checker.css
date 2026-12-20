@@ -1,0 +1,184 @@
+/* Diff Checker */
+.dfin {
+  min-height: 0;
+}
+
+.dfin .ta {
+  min-height: 220px;
+  max-height: 340px;
+}
+
+.dcount {
+  margin-right: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.dres {
+  border-top: 1px solid var(--line2);
+}
+
+.dwrap {
+  overflow: auto;
+  max-height: 640px;
+}
+
+.dtab {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font: 400 12.5px/1.65 var(--mono);
+  color: var(--ink2);
+}
+
+.dtab col.cn {
+  width: 46px;
+}
+
+.dtab td {
+  padding: 0 10px;
+  vertical-align: top;
+}
+
+.dtab .ln {
+  text-align: right;
+  color: var(--faint);
+  user-select: none;
+  font-size: 11.5px;
+  padding: 0 8px 0 4px;
+}
+
+.dtab .lc {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dtab.split td:nth-child(3) {
+  border-left: 1px solid var(--line2);
+}
+
+.dtab .dsg {
+  display: inline-block;
+  width: 1.3em;
+  margin-left: -2px;
+  color: var(--faint);
+  user-select: none;
+}
+
+.dtab .del {
+  background: color-mix(in srgb, var(--bad) 9%, transparent);
+}
+
+.dtab .add {
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+
+.dtab .ln.del,
+.dtab .ln.add {
+  color: var(--muted);
+}
+
+.dtab .del .dsg {
+  color: var(--bad);
+}
+
+.dtab .add .dsg {
+  color: var(--ok);
+}
+
+.dtab .none {
+  background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--line2) 55%, transparent) 6px 7px);
+}
+
+.dtab mark {
+  color: inherit;
+  border-radius: 3px;
+}
+
+.dtab mark.del {
+  background: color-mix(in srgb, var(--bad) 26%, transparent);
+}
+
+.dtab mark.add {
+  background: color-mix(in srgb, var(--ok) 28%, transparent);
+}
+
+.dtab tr:first-child td {
+  padding-top: 6px;
+}
+
+.dgap td {
+  padding: 2px 8px !important;
+  background: var(--soft);
+}
+
+.dgap button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 12px/24px var(--sans);
+  cursor: pointer;
+  padding: 0 6px;
+  border-radius: 6px;
+}
+
+.dgap button:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+
+.dgap .i {
+  width: 14px;
+  height: 14px;
+}
+
+.dsame {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--okbg);
+  color: var(--ok);
+}
+
+.dsame .i {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.dsame b {
+  display: block;
+  font-size: 14px;
+}
+
+.dsame span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pill.dadd {
+  background: var(--okbg);
+  color: var(--ok);
+}
+
+@media (max-width: 700px) {
+  .dtab col.cn {
+    width: 34px;
+  }
+
+  .dtab td {
+    padding: 0 6px;
+  }
+}
+
+.pill.ddel {
+  background: var(--badbg);
+  color: var(--bad);
+}
