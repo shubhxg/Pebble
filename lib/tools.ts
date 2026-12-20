@@ -218,6 +218,23 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "mock-data-generator",
+    name: "Mock Data Generator",
+    category: "developer",
+    icon: "category",
+    description: "Realistic fake data for tests and demos.",
+    tags: ["Generate", "Test data"],
+    meta: "JSON, CSV, SQL, NDJSON",
+    seoTitle: "Mock data generator",
+    seoDescription: "Generate realistic fake data with names, emails, addresses, dates and more. Up to 10,000 rows as JSON, CSV, SQL inserts or NDJSON. Free and private.",
+    keywords: ["mock data generator", "fake data", "test data generator", "dummy data", "sample json", "fake csv"],
+    how: [
+      ["Choose your fields", "Start from a template, or add fields and pick a type for each."],
+      ["Set rows and format", "Up to 10,000 rows as JSON, CSV, SQL or NDJSON."],
+      ["Download", "Copy it or save the file. Shuffle for a new set."],
+    ],
+  },
+  {
     slug: "split-pdf",
     name: "Split PDF",
     category: "pdf",
