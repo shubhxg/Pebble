@@ -1,0 +1,48 @@
+/* Lorem Ipsum Generator */
+.li-n {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.li-out {
+  max-height: 560px;
+  min-height: 320px;
+  overflow: auto;
+  padding: 18px 22px 8px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink2);
+  outline: none;
+}
+
+.li-out p {
+  margin: 0 0 14px;
+  max-width: 72ch;
+}
+
+.li-out ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.li-out li {
+  margin: 2px 0;
+}
+
+.li-code {
+  flex: none;
+  min-height: 320px;
+  max-height: 560px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12.5px;
+}
+
+@media (max-width: 700px) {
+  .li-out {
+    padding: 16px;
+    font-size: 14.5px;
+  }
+}

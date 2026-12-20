@@ -286,6 +286,23 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "lorem-ipsum-generator",
+    name: "Lorem Ipsum Generator",
+    category: "utilities",
+    icon: "text",
+    description: "Placeholder text for designs and layouts.",
+    tags: ["Text", "Design"],
+    meta: "Plain text or HTML",
+    seoTitle: "Lorem ipsum generator",
+    seoDescription: "Generate lorem ipsum placeholder text by paragraphs, sentences, words or list items. Copy as plain text or HTML. Free, fast and private.",
+    keywords: ["lorem ipsum generator", "placeholder text", "dummy text", "filler text", "lorem ipsum html"],
+    how: [
+      ["Choose what you need", "Paragraphs, sentences, words or a list."],
+      ["Set the amount", "Exact counts, with short, medium or long paragraphs."],
+      ["Copy it", "As plain text or with HTML tags."],
+    ],
+  },
+  {
     slug: "qr-code-generator",
     name: "QR Code Generator",
     category: "utilities",
