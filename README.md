@@ -26,6 +26,7 @@ Built with Next.js 16 (static export), React 19 and TypeScript. There is no serv
 | PDF | PDF Page Reorder | Drag pages, rotate or delete them. Undo. |
 | PDF | Unlock PDF | Real decryption (RC4, AES-128, AES-256) with the password you know. Removes print and copy restrictions. |
 | Developer | JSON Formatter | Pretty or minified output, indent options and key sorting. Errors show the exact line and column. |
+| Developer | Mock Data Generator | 24 field types with consistent people per row (name, email, username), templates, up to 10,000 rows as JSON, CSV, SQL inserts or NDJSON. Repeatable with a seed; uses reserved example domains, 555-01xx phones and test IPs. |
 | Developer | Regex Tester | Live highlights, capture and named groups, replace preview. Runs in a worker with a time limit so a runaway pattern can't freeze the page. |
 | Utilities | Password Generator | Unbiased secure randomness and character sets, with strength and crack-time estimates. |
 | Utilities | QR Code Generator | Link, text, Wi-Fi, email or phone. Colours, damage tolerance, PNG (512 to 2048 px) and SVG export. |
