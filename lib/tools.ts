@@ -116,6 +116,23 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    slug: "diff-checker",
+    name: "Diff Checker",
+    category: "developer",
+    icon: "document-copy",
+    description: "Compare two texts and see what changed.",
+    tags: ["Compare", "Text"],
+    meta: "Line and word level",
+    seoTitle: "Diff checker: compare two texts",
+    seoDescription: "Compare two texts or files side by side. See added, removed and changed lines with word-level highlights. Private, runs in your browser.",
+    keywords: ["diff checker", "text compare", "compare two files", "diff online", "find differences"],
+    how: [
+      ["Add both versions", "Paste the original and the changed text, or drop two files."],
+      ["See what changed", "Removed lines are red, added lines are green, and changed words are highlighted."],
+      ["Copy the diff", "Copy or download it as a standard .diff file."],
+    ],
+  },
+  {
     slug: "regex-tester",
     name: "Regex Tester",
     category: "developer",
@@ -341,6 +358,7 @@ export function toolsForFile(file: File): string[] {
       ...(file.type === "image/png" || n.endsWith(".png") ? ["png-to-webp"] : []),
       "image-compressor", "photo-editor", "image-converter", "image-resizer", "image-optimizer", "images-to-pdf",
     ];
-  if (file.type === "application/json" || n.endsWith(".json")) return ["json-formatter"];
+  if (file.type === "application/json" || n.endsWith(".json")) return ["json-formatter", "diff-checker"];
+  if (file.type.startsWith("text/") || /\.(txt|md|csv|log|ya?ml|xml|ini)$/.test(n)) return ["diff-checker"];
   return [];
 }
