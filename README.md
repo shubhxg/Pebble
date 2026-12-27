@@ -25,6 +25,7 @@ Built with Next.js 16 (static export), React 19 and TypeScript. There is no serv
 | PDF | Split PDF | Click between pages to split, split every page, or type ranges like `1-3, 8-end`. Results come as a ZIP. |
 | PDF | PDF Page Reorder | Drag pages, rotate or delete them. Undo. |
 | PDF | Unlock PDF | Real decryption (RC4, AES-128, AES-256) with the password you know. Removes print and copy restrictions. |
+| Developer | JWT Decoder | Header, payload and claims with readable dates and expiry status. Verifies HS, RS, PS, ES and EdDSA signatures with Web Crypto. Tokens never leave the device. |
 | Developer | JSON Formatter | Pretty or minified output, indent options and key sorting. Errors show the exact line and column. |
 | Developer | Mock Data Generator | 24 field types with consistent people per row (name, email, username), templates, up to 10,000 rows as JSON, CSV, SQL inserts or NDJSON. Repeatable with a seed; uses reserved example domains, 555-01xx phones and test IPs. |
 | Developer | Regex Tester | Live highlights, capture and named groups, replace preview. Runs in a worker with a time limit so a runaway pattern can't freeze the page. |
